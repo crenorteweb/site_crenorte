@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "./ui/Reveal";
-
-const REQUEST_URL = "https://crenorte-analise.lovable.app/";
+import { REQUEST_URL } from "../lib/constants";
 
 export function FormSection() {
     return (

@@ -1,16 +1,13 @@
-import { Building2, Navigation, Phone } from "lucide-react"
-import { FaWhatsapp } from "react-icons/fa"
+import { ArrowRight, Building2, ChevronDown, Navigation, HandCoins } from "lucide-react"
 import { TitleBanc } from "../textBanc/TitleBanc"
 import { TextBanc } from "../textBanc/TextBanc"
-import { WHATSAPP_NUMBER } from "@/lib/constants"
+import { REQUEST_URL } from "@/lib/constants"
 
 export type Unit = {
     name: string
     phones: string[]
     /** Cidades/localidades atendidas por esta unidade. */
     localities: string[]
-    /** Número no formato internacional (só dígitos) para o link do WhatsApp. Usa o número geral por padrão. */
-    whatsapp?: string
 }
 
 type UnitCardProps = {
@@ -18,8 +15,6 @@ type UnitCardProps = {
 }
 
 export function UnitCard({ unit }: UnitCardProps) {
-    const whatsappNumber = unit.whatsapp ?? WHATSAPP_NUMBER
-
     return (
         <div className="group flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-accent/30 hover:bg-white/10">
             <div className="flex items-center gap-3">
@@ -32,39 +27,40 @@ export function UnitCard({ unit }: UnitCardProps) {
             </div>
 
             <div className="flex items-center gap-2 text-sm text-gray-300">
-                <Phone className="h-4 w-4 shrink-0 text-brand-accent" />
+                <HandCoins className="h-4 w-4 shrink-0 text-brand-accent" />
                 <TextBanc as="span">{unit.phones.join(" / ")}</TextBanc>
             </div>
 
             <a
-                href={`https://wa.me/${whatsappNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={REQUEST_URL}
+                target="_self"
+                rel="noopener"
                 className="font-banco-amazonia-texto inline-flex items-center justify-center gap-2 rounded-full bg-brand-accent px-4 py-2.5 text-xs font-black uppercase tracking-wider text-brand-dark transition-all duration-300 hover:scale-[1.02] hover:bg-brand-accent-hover"
             >
-                <FaWhatsapp className="h-4 w-4" />
-                Fale com a gente
+                Solicite agora
+                <ArrowRight className="h-4 w-4" />
             </a>
 
             {unit.localities.length > 0 && (
-                <div className="flex flex-col gap-2 border-t border-white/5 pt-3">
-                    <div className="flex items-center gap-2 text-xs text-gray-400">
-                        <Navigation className="h-4 w-4 shrink-0 text-brand-accent" />
-                        <TextBanc as="span" className="font-semibold uppercase tracking-wide">
-                            Localidades atendidas
-                        </TextBanc>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                        {unit.localities.map((locality) => (
+                <details className="group/localities border-t border-white/5 pt-3">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs text-gray-400 marker:content-none [&::-webkit-details-marker]:hidden">
+                        <span className="flex items-center gap-2 font-semibold uppercase tracking-wide">
+                            <Navigation className="h-4 w-4 shrink-0 text-brand-accent" />
+                            Localidades atendidas ({unit.localities.length})
+                        </span>
+                        <ChevronDown className="h-4 w-4 shrink-0 text-brand-accent transition-transform duration-200 group-open/localities:rotate-180" />
+                    </summary>
+                    <div className="flex flex-wrap gap-1.5 pt-3">
+                        {unit.localities.map((locality, index) => (
                             <span
-                                key={locality}
+                                key={`${locality}-${index}`}
                                 className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-gray-300"
                             >
                                 {locality}
                             </span>
                         ))}
                     </div>
-                </div>
+                </details>
             )}
         </div>
     )

@@ -1,7 +1,6 @@
 import Image from "next/image"
-import { Instagram } from "lucide-react"
-import { FaWhatsapp } from "react-icons/fa"
-import { WHATSAPP_NUMBER } from "../lib/constants"
+import { HandCoins, Instagram } from "lucide-react"
+import { REQUEST_URL } from "../lib/constants"
 
 export function Footer() {
     return (
@@ -29,13 +28,13 @@ export function Footer() {
                             Termos de Uso
                         </a>
                         <a
-                            href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href={REQUEST_URL}
+                            target="_self"
+                            rel="noopener"
                             className="inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-brand-accent"
                         >
-                            <FaWhatsapp className="h-4 w-4 shrink-0" />
-                            Fale com a gente
+                            <HandCoins className="h-4 w-4 shrink-0" />
+                            Solicite agora
                         </a>
                         <a
                             href="https://www.instagram.com/crenorte"

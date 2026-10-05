@@ -123,7 +123,7 @@ export function NovasUnidades() {
                     ) : (
                         <Reveal className="rounded-2xl border border-dashed border-white/10 bg-white/5 px-6 py-10 text-center">
                             <TextBanc className="text-gray-400 text-sm md:text-base max-w-md mx-auto">
-                                Estamos atualizando as unidades deste estado. Fale com a gente pelo WhatsApp para saber mais.
+                                Estamos atualizando as unidades deste estado. Você já pode solicitar seu microcrédito online pelo botão Solicite agora.
                             </TextBanc>
                         </Reveal>
                     )}
