@@ -1,5 +1,6 @@
 import Image from "next/image"
-import { HandCoins, Instagram } from "lucide-react"
+import Link from "next/link"
+import { HandCoins, Headset, Instagram } from "lucide-react"
 import { REQUEST_URL } from "../lib/constants"
 
 export function Footer() {
@@ -27,6 +28,13 @@ export function Footer() {
                         <a href="#" className="text-sm text-white/60 transition-colors hover:text-brand-accent">
                             Termos de Uso
                         </a>
+                        <Link
+                            href="/ouvidoria"
+                            className="inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-brand-accent"
+                        >
+                            <Headset className="h-4 w-4 shrink-0" />
+                            Ouvidoria
+                        </Link>
                         <a
                             href={REQUEST_URL}
                             target="_self"
