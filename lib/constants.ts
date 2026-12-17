@@ -4,4 +4,6 @@
 export const WHATSAPP_NUMBER = "5591980639387";
 
 /** Link do formulário de solicitação de crédito (usado por todos os botões "Solicite agora"). */
-export const REQUEST_URL = "https://solicite.crenorte.com.br/";
+export const REQUEST_URL = process.env.NEXT_PUBLIC_SITE_ENV === "development"
+  ? "https://dev.quiz.crenorte.org.br/"
+  : "https://solicite.crenorte.com.br/";

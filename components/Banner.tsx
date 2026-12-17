@@ -66,19 +66,23 @@ export default function Banner() {
 
                   {slide.link && <a href={slide.link} className="absolute inset-0 z-10" aria-label="Saiba mais sobre esta campanha" />}
                   {/* Área da Imagem */}
-                  <div className="relative h-110 sm:h-87.5 md:h-150 w-full">
+                  <div className="relative w-full">
                     <Image
                       src={slide.image}
                       alt={slide.title}
-                      fill
-                      className="object-cover hidden sm:block"
+                      width={1920}
+                      height={735}
+                      sizes="100vw"
+                      className="h-auto w-full hidden sm:block"
                       priority={index === 0}
                     />
                     <Image
                       src={slide.imageMobile}
                       alt={slide.title}
-                      fill
-                      className="object-cover block sm:hidden"
+                      width={754}
+                      height={815}
+                      sizes="100vw"
+                      className="h-auto w-full block sm:hidden"
                       priority={index === 0}
                     />
 
