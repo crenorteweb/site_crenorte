@@ -1,5 +1,7 @@
 "use client"
 
+import { useSiteContent } from "./SiteContentProvider"
+import { youtubeId } from "@/lib/site-content"
 import { useState } from "react"
 import Image from "next/image"
 import { Play, Youtube } from "lucide-react"
@@ -14,7 +16,7 @@ type Episode = {
 }
 
 // Episódios mais recentes do canal youtube.com/@crenortebasaacredita
-const episodes: Episode[] = [
+const defaultEpisodes: Episode[] = [
     {
         id: "sAQuE_ew9vs",
         title: "EP. 09 — Edmilson Parente, Diretor de Controladoria da Crenorte",
@@ -77,6 +79,11 @@ function PodcastCard({ episode, delay }: { episode: Episode; delay: number }) {
 }
 
 export function PodcastSection() {
+    const { content } = useSiteContent();
+    const episodes = content ? content.videos.flatMap(video => {
+        const id = youtubeId(video.url);
+        return id ? [{ id, title: video.titulo }] : [];
+    }) : defaultEpisodes;
     return (
         <section className="relative w-full overflow-hidden bg-brand-dark px-4 py-16 md:py-24">
             <div className="pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-brand-accent/5 blur-3xl" />

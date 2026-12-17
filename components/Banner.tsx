@@ -6,7 +6,10 @@ import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const slides = [
+import { useSiteContent } from "./SiteContentProvider";
+import { activeBanners } from "@/lib/site-content";
+
+const defaultSlides: { image: string; imageMobile: string; title: string; link?: string }[] = [
   {
     image: "/prancheta-2.png",
     imageMobile: "/prancheta-7.png",
@@ -25,6 +28,8 @@ const slides = [
 ];
 
 export default function Banner() {
+  const { content, now } = useSiteContent();
+  const slides = content ? activeBanners(content, now) : defaultSlides;
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
     Autoplay({ delay: 5000, stopOnInteraction: false })
   ]);
@@ -43,7 +48,10 @@ export default function Banner() {
     onSelect();
     emblaApi.on("select", onSelect);
     emblaApi.on("reInit", onSelect);
+    return () => { emblaApi.off("select", onSelect); emblaApi.off("reInit", onSelect); };
   }, [emblaApi, onSelect]);
+
+  if (!slides.length) return null;
 
   return (
     <section className="bg-white text-brand-dark w-full">
@@ -56,6 +64,7 @@ export default function Banner() {
                 {/* Container do Banner Estilo Card */}
                 <div className="relative flex w-full flex-col overflow-hidden">
 
+                  {slide.link && <a href={slide.link} className="absolute inset-0 z-10" aria-label="Saiba mais sobre esta campanha" />}
                   {/* Área da Imagem */}
                   <div className="relative h-110 sm:h-87.5 md:h-150 w-full">
                     <Image

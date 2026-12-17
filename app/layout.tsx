@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from 'next/script'
 import "./globals.css";
+import { SiteContentProvider } from "@/components/SiteContentProvider";
 
 const bancoAmazonia = localFont({
   src: [
@@ -45,6 +46,7 @@ const bancoAmazoniaTexto = localFont({
 
 export const metadata: Metadata = {
   title: "Crenorte",
+  robots: process.env.NEXT_PUBLIC_SITE_ENV === "development" ? { index: false, follow: false } : undefined,
   description: "Exclusivo para mulheres inscritas no cad único do governo federal.",
   other: {
     "facebook-domain-verification": "gfdiy9ftdhcm70exqmxtzarx8b4whr",
@@ -59,6 +61,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <head>
+        {process.env.NEXT_PUBLIC_SITE_ENV !== "development" && <>
         <Script id="meta-pixel" strategy="beforeInteractive">
         {"!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '1450709972666497');fbq('track', 'PageView');"}
         </Script>
@@ -70,9 +73,11 @@ export default function RootLayout({
             src="https://www.facebook.com/tr?id=1450709972666497&ev=PageView&noscript=1"
           />
         </noscript>
+        </>}
       </head>
       <body className={`${bancoAmazonia.variable} ${bancoAmazoniaTexto.variable} font-banco-amazonia-texto antialiased text-brand-dark bg-brand-bg`}>
-        {children}
+        {process.env.NEXT_PUBLIC_SITE_ENV === "development" && <div role="note" className="bg-amber-100 px-4 py-2 text-center text-xs text-amber-950">Ambiente de desenvolvimento · dados de demonstração</div>}
+        <SiteContentProvider>{children}</SiteContentProvider>
       </body>
     </html>
   );

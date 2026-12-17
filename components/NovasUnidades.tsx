@@ -7,6 +7,7 @@ import { TextBanc } from "./textBanc/TextBanc"
 import { BrazilStatesMap } from "./units/BrazilStatesMap"
 import { UnitCard } from "./units/UnitCard"
 import { brazilStatePaths } from "./units/brazilStatesPaths"
+import { useSiteContent } from "./SiteContentProvider"
 import { unitsByState } from "./units/unitsData"
 import { Reveal } from "./ui/Reveal"
 import { SectionBadge } from "./ui/SectionBadge"
@@ -19,19 +20,24 @@ const DEFAULT_STATE_ID = "pa"
 const MAP_VIEWBOX = "-17.3 -17.3 537.5 401.4"
 
 export function NovasUnidades() {
+    const { content } = useSiteContent();
+    const visibleStateIds = useMemo(() => content ? [...new Set(content.unidades.map(unit => unit.uf.toLowerCase()))] : VISIBLE_STATE_IDS, [content]);
     const [selectedState, setSelectedState] = useState(DEFAULT_STATE_ID)
 
     // Lista de estados ordenada pela sigla (UF), como no seletor de referência
     const orderedStates = useMemo(
         () =>
             brazilStatePaths
-                .filter((state) => VISIBLE_STATE_IDS.includes(state.id))
+                .filter((state) => visibleStateIds.includes(state.id))
                 .sort((a, b) => a.id.localeCompare(b.id)),
-        []
+        [visibleStateIds]
     )
 
-    const selectedStateData = orderedStates.find((state) => state.id === selectedState)
-    const units = unitsByState[selectedState] ?? []
+    const currentState = visibleStateIds.includes(selectedState) ? selectedState : visibleStateIds[0] ?? ""
+    const selectedStateData = orderedStates.find((state) => state.id === currentState)
+    const units = content ? content.unidades.filter(unit => unit.uf.toLowerCase() === currentState).map(unit => ({
+        name: unit.nome, phones: [unit.telefone], localities: [unit.municipio], address: unit.endereco,
+    })) : unitsByState[currentState] ?? []
 
     return (
         <section className="w-full bg-brand-dark px-4 py-14 md:py-20 relative overflow-hidden">
@@ -56,10 +62,10 @@ export function NovasUnidades() {
                     {/* Mapa */}
                     <div className="w-full lg:w-3/5 flex flex-col rounded-2xl bg-white/5 border border-white/10 p-6">
                         <BrazilStatesMap
-                            stateIds={VISIBLE_STATE_IDS}
-                            selectedState={selectedState}
+                            stateIds={visibleStateIds}
+                            selectedState={currentState}
                             onSelect={setSelectedState}
-                            viewBox={MAP_VIEWBOX}
+                            viewBox={content ? undefined : MAP_VIEWBOX}
                             className="max-h-[420px]"
                         />
                     </div>
@@ -74,7 +80,7 @@ export function NovasUnidades() {
                         </div>
                         <ul className="flex flex-col divide-y divide-white/5">
                             {orderedStates.map((state) => {
-                                const isSelected = state.id === selectedState
+                                const isSelected = state.id === currentState
                                 return (
                                     <li key={state.id}>
                                         <button

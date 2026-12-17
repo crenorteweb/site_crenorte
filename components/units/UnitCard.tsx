@@ -4,6 +4,7 @@ import { TextBanc } from "../textBanc/TextBanc"
 import { REQUEST_URL } from "@/lib/constants"
 
 export type Unit = {
+    address?: string
     name: string
     phones: string[]
     /** Cidades/localidades atendidas por esta unidade. */
@@ -30,6 +31,8 @@ export function UnitCard({ unit }: UnitCardProps) {
                 <HandCoins className="h-4 w-4 shrink-0 text-brand-accent" />
                 <TextBanc as="span">{unit.phones.join(" / ")}</TextBanc>
             </div>
+
+            {unit.address && <TextBanc as="p" className="text-sm text-gray-300">{unit.address}</TextBanc>}
 
             <a
                 href={REQUEST_URL}
